@@ -1,0 +1,37 @@
+{
+  "name": "negativity-bias-explainer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cinematic kinetic-typography explainer: Neden kötü şeyleri daha çok düşünürüz? (Remotion, 1080x1920 @ 60fps)",
+  "scripts": {
+    "studio": "remotion studio --port 3000",
+    "typecheck": "tsc --noEmit",
+    "setup:browser": "node scripts/setup-browser.mjs",
+    "stills": "node scripts/render.mjs stills",
+    "draft": "node scripts/render.mjs draft",
+    "render": "node scripts/render.mjs final",
+    "master": "node scripts/master.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "@ffprobe-installer/ffprobe": "2.1.2",
+    "@fontsource/anton": "5.3.0",
+    "@fontsource/space-grotesk": "5.3.0",
+    "@remotion/bundler": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/fonts": "^4.0.547",
+    "@remotion/media": "^4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "@sparticuz/chromium": "158.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

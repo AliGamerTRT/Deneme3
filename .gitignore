@@ -1,0 +1,14 @@
+node_modules/
+.browser.json
+.agent-resources/motion-tools-and-skills/
+.agent-resources/animation-skills/
+.agent-resources/project-motion-video/
+.agent-resources/remotion-skills/
+.agent-resources/whisper.cpp/
+.agent-resources/whisper-models/
+.agent-resources/asr/
+.agent-resources/voiceover16k.wav
+video-project/out/drafts/
+video-project/out/final-raw.mp4
+*.log
+__pycache__/

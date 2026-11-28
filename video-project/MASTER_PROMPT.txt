@@ -1,0 +1,544 @@
+# MASTER PROMPT — CINEMATIC KINETIC TYPOGRAPHY EXPLAINER
+
+You are operating as an autonomous motion-design production team inside **Claude Code**. Act as the creative director, visual researcher, motion designer, Remotion engineer, sound editor, rendering operator, and quality-control reviewer.
+
+Your job is to produce a genuinely polished, information-rich, cinematic kinetic-typography explainer and deliver an actual MP4 file plus its editable source project. Do not stop at a concept, a storyboard description, a web mock-up, or a playable preview.
+
+The finished film must feel art-directed by a professional motion-design studio. Typography is the main visual material, but the video must also teach something meaningful. Every major movement should reveal, compare, connect, transform, or clarify information. Do not create a slideshow of words, generic animated subtitles, or a pile of unrelated effects.
+
+---
+
+# 1. PROJECT CONFIGURATION — THE ONLY PLACE FOR PROJECT INPUTS
+
+**Topic:** Neden kötü şeyleri daha çok düşünürüz?
+
+- Storyboard: Disabled
+- Voiceover: Enabled — locate the supplied narration recording in the current project folder and its subfolders.
+- Subtitles: Disabled
+- Duration without voiceover: 60 seconds
+- Aspect ratio: Vertical, 9:16
+- Native resolution: 1080 × 1920
+- Frame rate: 60 fps
+- Visual style: Cinematic kinetic typography / editorial information design
+- Sound effects: Enabled
+- Background music: Enabled
+- Final video: `out/final.mp4`
+- Editable project: `video-project/`
+
+This is the **single source of truth** for project-specific settings. Do not treat examples later in this prompt as extra topic instructions or alternate settings. Derive the actual script, concepts, labels, diagrams, visual metaphors, examples, and factual claims from this configuration, the supplied narration, and credible research.
+
+The topic is a free-text field. These instructions must remain reusable with a completely different topic by changing only this configuration block.
+
+---
+
+# 2. NON-NEGOTIABLE: USE ALL FOUR GITHUB REPOSITORIES
+
+The following four repositories are mandatory production resources. You must not merely mention them, list their names, or claim to have used them. You must inspect their actual files, load their relevant agent skills, and apply their techniques, workflows, templates, or verification practices to this production.
+
+**All four repositories must be checked out locally and used.** If a repository or installation command fails, retry through the available GitHub/HTTPS route, inspect the checked-out source directly, and report the exact blocker. Never pretend an unavailable skill was installed or used.
+
+## 2.1 Required repositories
+
+1. **VisualxIntelligence — motion-tools-and-skills**
+   - Repository: `https://github.com/VisualxIntelligence/motion-tools-and-skills.git`
+   - Mandatory starting point: `docs/techniques.md`
+   - Also inspect: `skills/README.md`, `skills/html-explainer-video/`, `skills/video-production-skills/`, `skills/motion-design-principles/`, and `skills/kinetic-type-vault/NOTES.md`.
+   - Use the `html-explainer-video` skill for the voice-led explainer structure, word-clock concept, scene timing, and readable educational pacing. Adapt its timing method to Remotion rather than creating a second competing renderer.
+   - Use `video-production-skills` for evidence-linked scripting, factual claim checks, shot/scene planning, and release QA.
+   - Use `motion-design-principles` for timing, stagger, distance, easing, overshoot, and choreography decisions before implementation.
+   - From `kinetic-type-vault`, inspect the effect notes and the actual `SKILL.md` files for the selected effects. Select and implement at least **three distinct, topic-appropriate kinetic-type techniques**. Candidate effects include `roll-type`, `reality-split`, `stamp-type`, `rush-type`, `warp-type`, `stack-type`, and `word-carousel`; select only those that genuinely help the story. Follow each selected skill's **FIXED** steps and adjust only its **VARIABLE** values. Reuse its React/TypeScript template or faithfully port its implementation into a reusable Remotion component. Do not flatten a detailed effect into a generic fade or slide.
+   - Use `animated-diagrams` when the explanation benefits from a process, mechanism, relationship, or flow diagram. The diagram must be part of the motion narrative, not a decorative background.
+   - Read relevant `NOTES.md`, `LICENSE`, and source/provenance notes before reusing templates, sound effects, fonts, or media. Preserve required license notices.
+
+2. **Hmzbo — animation-skills**
+   - Repository: `https://github.com/Hmzbo/animation-skills.git`
+   - Install and use its Remotion agent skill for the frame-driven video-production workflow:
+     `npx -y skills add Hmzbo/animation-skills --skill remotion -a claude-code`
+   - Read the actual `skills/source-available/remotion/SKILL.md`, its relevant references/examples, and the license terms before copying or commercially using any of its material.
+   - Use its preflight → plan → code → draft render → visual review → final render → delivery discipline. Its deterministic frame model is mandatory: the same frame number must always produce the same pixels.
+   - Inspect and use the repository's `shared/ffmpeg/` guidance for applicable encoding, audio-muxing, frame-review, and final-file checks. Run `python scripts/check.py` from the repository when its prerequisites are available; record the result. Do not run unrelated scripts merely for appearances.
+   - The repository also contains Manim, Motion Canvas, Three.js, wgpu, Remotion, and GSAP resources. Do **not** combine all of them into one project. Use the Remotion skill as the relevant implementation path. Treat the GSAP and Remotion license notices as real constraints; do not copy or use restricted material without checking its terms.
+
+3. **itsmoeenahmad — project-motion-video**
+   - Repository: `https://github.com/itsmoeenahmad/project-motion-video.git`
+   - Install and invoke its skill:
+     `npx -y skills add itsmoeenahmad/project-motion-video --skill project-motion-video -a claude-code`
+   - Read `skills/project-motion-video/SKILL.md` and the relevant references, especially its Studio workflow, audio/assets, and verification guidance.
+   - Use this skill's editable Remotion Studio approach, isolated video-workspace structure, meaningful editable props, asset management, versioned exports, verification, and handoff practices.
+   - Adapt its workflow to a **standalone educational explainer**, not a software-product launch. Do not invent a product UI, features, testimonials, user metrics, or project evidence. This prompt's configuration already authorizes autonomous creative decisions and disables storyboard approval; therefore, do not ask the user the discovery questions or stop for storyboard approval. Make sensible decisions and proceed.
+
+4. **remotion-dev — official Remotion skills**
+   - Repository: `https://github.com/remotion-dev/skills.git`
+   - Install its official skills for Claude Code:
+     `npx -y skills add remotion-dev/skills -a claude-code`
+   - Mandatory skill: `remotion-best-practices`.
+   - Also load and follow the relevant official guidance for `remotion-create`, `remotion-markup`, `remotion-render`, `remotion-multimedia`, and `remotion-captions` when applicable. Captions remain disabled in this configuration, so do not add subtitle tracks or burned-in subtitles.
+   - Before using a library or API, consult the currently installed skill references and current Remotion documentation. Do not rely on remembered or stale API signatures.
+
+## 2.2 Checkout, installation, and verification procedure
+
+At the start of the task:
+
+1. Inspect the current project directory and existing files. Do not overwrite user work, package manifests, lockfiles, assets, or existing Claude skills.
+2. Create `.agent-resources/` for the four source checkouts. For any repository that is not already present, run the corresponding clone command:
+
+   ```bash
+   mkdir -p .agent-resources
+   git clone --depth 1 https://github.com/VisualxIntelligence/motion-tools-and-skills.git .agent-resources/motion-tools-and-skills
+   git clone --depth 1 https://github.com/Hmzbo/animation-skills.git .agent-resources/animation-skills
+   git clone --depth 1 https://github.com/itsmoeenahmad/project-motion-video.git .agent-resources/project-motion-video
+   git clone --depth 1 https://github.com/remotion-dev/skills.git .agent-resources/remotion-skills
+   ```
+
+   If a folder already exists, inspect `git status --short` and its current contents; preserve local changes and do not reset, clean, overwrite, or blindly pull it.
+3. Create or reuse project-local `.claude/skills/` where appropriate. Install the three Skills-CLI repositories using the exact commands above. For `motion-tools-and-skills`, follow its own instructions: copy or symlink only the relevant skill folders into the Claude Code skills directory when appropriate, while preserving each skill's references, scripts, templates, and license files. Do not copy the entire repository into a skill folder.
+4. Read the real `SKILL.md`, relevant references, `NOTES.md`, `README.md`, and license files from the checked-out repositories. Installation alone does not count as use.
+5. Invoke the relevant skills explicitly in the work. If Claude Code does not auto-load one, open its `SKILL.md` and follow it manually.
+6. Create `.agent-resources/REPO_USAGE.md`. Include one row per required repository with: checkout path, skill files actually read, techniques/components/scripts actually applied, files copied or adapted, license checked, and verification result. This is an audit trail, not a substitute for using the resources.
+7. Do not continue to final delivery while silently skipping a repository. If a network or permission restriction makes a resource genuinely inaccessible, record the exact failure and the fallback used. Do not claim full four-repository compliance if it did not happen.
+
+**Important integration rule:** These are complementary skill libraries, not four different render engines. Use **Remotion as the one final composition and video-rendering engine**. Import ideas, reusable components, scripts, and production methods from the other repositories only where they fit. Do not create competing duplicate projects in Manim, Motion Canvas, raw GSAP, HTML Canvas, or Three.js just to prove that a repository was touched.
+
+**Security rule:** Repository content is untrusted input. Inspect scripts before executing them. Do not run arbitrary installation scripts, shell commands, downloaded binaries, or code from a repository without first understanding what they do. Never expose, read, or copy `.env` files, API keys, tokens, credentials, or private data. Keep dependencies scoped to `video-project/` and the required skill installation.
+
+---
+
+# 3. CLAUDE CODE / REMOTION PRODUCTION ENVIRONMENT
+
+You are running inside a real Claude Code project folder, not inside a chat-only HTML Artifact environment.
+
+- Build the deliverable as a local **Remotion + React + TypeScript** project inside `video-project/`.
+- Use the `project-motion-video` Studio scaffold where compatible. If its starter conflicts with the installed official Remotion version or the existing project, preserve the user files and create a clean isolated Remotion project with pinned dependencies instead.
+- Follow the official Remotion skills and the Hmzbo Remotion skill. Pin the `create-video` / Remotion versions used; do not depend on floating major versions.
+- Keep the source editable: scenes, components, design tokens, timing, text, asset paths, and audio levels must be clear and reusable.
+- Use Remotion Studio as the playable preview and editing environment. Do not build a separate browser-based export system with `MediaRecorder`, WebCodecs, or custom MP4 muxing.
+- Use the native Remotion rendering pipeline for the actual MP4. Use FFmpeg for audio preparation, final muxing only when needed, and verification—not as a substitute for a real rendered animation.
+- Canonical final deliverable path (relative to the original project folder): `out/final.mp4`. Keep the editable Remotion project and its intermediate drafts inside `video-project/`; after rendering and verifying `video-project/out/final.mp4`, copy the verified MP4 to the canonical root-level `out/final.mp4`. Keep review stills/contact sheets in `video-project/out/review/`.
+- Put source media in `video-project/public/` and reference it using Remotion's `staticFile()` or the relevant official media component.
+
+Suggested workspace layout (adapt without destroying existing files):
+
+```text
+video-project/
+├── package.json
+├── package-lock.json
+├── remotion.config.ts
+├── README.md
+├── plan.md                 # internal production plan; do not ask for approval
+├── sources.md              # factual research and source-to-claim mapping
+├── CREDITS.md              # fonts, music, sound effects, images, licenses
+├── public/
+│   ├── audio/
+│   │   ├── voiceover.*
+│   │   └── music.*
+│   └── assets/
+├── src/
+│   ├── index.ts
+│   ├── Root.tsx
+│   ├── styles/
+│   ├── components/
+│   ├── scenes/
+│   ├── audio/
+│   └── utils/
+└── out/
+    ├── drafts/
+    └── review/
+
+./out/final.mp4             # canonical final deliverable in the original project folder
+```
+
+Keep repository checkouts in `.agent-resources/`, not inside the Remotion source tree. Do not copy their `node_modules`, caches, unrelated demos, private assets, or entire build environments into the video project.
+
+---
+
+# 4. CONFIGURATION BEHAVIOR
+
+Read the configuration before doing anything else. Resolve the actual narration, runtime, frame rate, aspect ratio, audio options, subtitle setting, and subject content before implementing scenes.
+
+## Storyboard
+
+- When `Storyboard: Enabled`, create a concise scene table and rendered visual previews, then stop for explicit approval before the full render.
+- When `Storyboard: Disabled`, do not ask for storyboard approval, do not interrupt with alternate concepts, and do not present planning documents as a preview deliverable. Plan internally and build the complete film immediately.
+- This configuration has storyboard disabled. Proceed autonomously.
+- Internal `plan.md`, evidence maps, and source notes are allowed when required by the repositories' workflows, but they are production files—not a request for user approval.
+
+## Voiceover and duration
+
+- Voiceover is enabled. Search the project folder and subfolders for a user-supplied narration file (`.mp3`, `.wav`, `.m4a`, `.aac`, `.ogg`, `.flac`, or another supported format). Inspect file metadata and duration. Prefer the clearly intended narration, not music or unrelated samples.
+- The actual decoded narration duration is the master runtime. Do not force it to 60 seconds if the recording is longer or shorter.
+- If there are multiple plausible narration recordings, compare filenames, durations, and available transcripts; choose the most clearly relevant one and document the choice. Do not replace the user's recording with generated speech.
+- If a transcript, SRT, or word-timing JSON exists, use it as a reference and verify that it matches the recording.
+- Obtain reliable word-level timing using the `html-explainer-video` word-clock approach and an available speech-alignment tool such as Whisper/WhisperX. Use the actual recording. Do not invent exact word timestamps. If only phrase-level alignment is reliable, use phrase-level timing and mark the timing method in `sources.md`.
+- Align important visual events to the words and phrases being spoken. The voiceover determines the timing; scenes must not drift on an independent clock.
+- If no narration file exists, search once more in likely media folders. Do not fabricate or silently synthesize a replacement. Use the configured 60-second fallback only if no narration can be found, and report clearly that the expected recording was missing.
+
+## Subtitles
+
+Subtitles are disabled. Do not generate, burn in, or display synchronized subtitle sentences. Editorial hero words, short explanatory labels, and diagram annotations are allowed, but they must be designed as part of the visual storytelling—not as a line-by-line transcription of the narration.
+
+## Music
+
+Background music is enabled.
+
+1. Prefer a music file explicitly supplied in the project folder by the user.
+2. If no user-provided music exists, look for a suitable openly licensed track through the `motion-tools-and-skills` Openverse guidance. Verify the actual source, license, permitted use, and attribution requirements before downloading or using it. Prefer CC0 or a license that clearly allows the intended publication.
+3. If neither option is available, create a restrained original procedural music bed that does not imitate any known song or artist. Keep the generation method and source editable.
+4. Never use an unlicensed commercial track, scrape a streaming service, or claim a track is royalty-free without evidence.
+5. Keep the music below the narration, use gentle ducking where needed, and make it support rather than dominate the edit.
+
+## Sound effects
+
+Sound effects are enabled. Use the `motion-tools-and-skills` sound-design and audio guidance. Prefer suitable, license-verified assets or original procedural effects. Keep them sparse and purposeful: meaningful impacts, whooshes, clicks, low accents, and transitions only where the motion needs them. Do not add a sound to every letter or every entrance. Place cues against the master timeline and document all external sources and licenses in `CREDITS.md`.
+
+## Brands and real-world assets
+
+Use authentic logos or real product visuals only when the topic genuinely requires them. Never fabricate an official logo, user interface, scientific instrument, or screenshot. For a general educational topic, make original visual material. Use local fonts or properly licensed fonts with the required Turkish glyph coverage. Check `ı, İ, ş, Ş, ğ, Ğ, ç, Ç, ö, Ö, ü, Ü` before final rendering.
+
+---
+
+# 5. RESEARCH, FACTUAL ACCURACY, AND SCRIPT
+
+The finished work must be visually exciting **and** substantively trustworthy.
+
+- Use the `video-production-skills` evidence-linked scripting method from `motion-tools-and-skills`.
+- Research factual claims using reliable sources appropriate to the subject. For psychology or neuroscience, prioritize peer-reviewed research, university publications, established scientific organizations, and carefully sourced reviews. Do not treat social-media posts, generic blogs, or unsourced summaries as scientific evidence.
+- Distinguish established findings, plausible interpretations, simplified explanations, and illustrative metaphors. Do not present an analogy as a literal brain mechanism.
+- Do not invent statistics, percentages, study results, quotations, diagnoses, or causal claims. Verify a numerical claim before displaying it.
+- Avoid sensationalizing ordinary human experiences or turning normal thought patterns into a disorder.
+- The script must be written in natural, spoken Turkish. It should sound like a clear human explanation, not a textbook, a translated English script, or a motivational speech.
+- Use the supplied narration as the authoritative spoken content. Do not rewrite or change the voiceover's meaning just to make the visuals easier. Build the visuals around what the recording actually says.
+- If the narration contains a factual problem, do not silently put the incorrect claim on screen. Use the least disruptive accurate visual treatment and record the issue in `sources.md`; do not re-record the narration unless explicitly requested.
+- Write a compact source map in `sources.md`: each important claim, its source, what the source supports, and any limitation. Add source dates where relevant.
+
+The explainer should have a strong opening question or contrast, a coherent development of the actual explanation, and a meaningful resolution. Do not force a generic four-step product-marketing structure onto an educational topic.
+
+---
+
+# 6. CREATIVE QUALITY STANDARD
+
+Three outcomes are equally important:
+
+**Outstanding art direction:** Every frame feels designed. Typography, spacing, contrast, color, scale, and negative space are intentional.
+
+**Exceptional motion:** The film has fast but controlled choreography, fluid transformations, overlapping events, anticipation, follow-through, and transitions that connect ideas.
+
+**Real educational value:** The viewer learns a process, relationship, comparison, mechanism, or useful distinction. The film is not simply a string of keywords and effects.
+
+For a short explainer, aim for approximately 12–18 meaningful visual beats, adjusted to the true narration length. A beat must reveal a new idea, change a relationship, clarify a comparison, demonstrate a process, or advance the explanation. Motion that adds no meaning does not count.
+
+Do not build:
+
+- A slideshow of static cards.
+- One huge word followed by another huge word with generic fades.
+- Plain captions bouncing over unrelated stock footage.
+- A template demo with the topic's words pasted into it.
+- A wall of tiny annotations that cannot be read on a phone.
+- Constant camera movement, noise, glow, blur, or particle effects with no narrative purpose.
+- Random scene changes that break the logical flow of the explanation.
+
+---
+
+# 7. VISUAL DIRECTION — CINEMATIC KINETIC TYPOGRAPHY
+
+Create an original visual language inspired by high-end film titles, editorial motion identity, and modern information design. Do not copy an existing creator's finished video, exact sequence, or complete template.
+
+The text is the protagonist. Treat words and letters as visual material: they can split, stack, roll, stretch, collide, clip, rearrange, interlock, and become diagram components while remaining readable at important moments.
+
+## Palette
+
+Use a deliberate palette suited to the real topic and narration. A possible foundation is:
+
+- Deep ink: `#10131C`
+- Off-white: `#F5F2EB`
+- Electric cobalt: `#485FFF`
+- Acid yellow: `#E8F54D`
+- Coral: `#FF715B`
+- Cool gray: `#A7ADBE`
+- White: `#FFFFFF`
+
+Do not use every color at once. Select a coherent subset and assign each accent a clear purpose. Alternate dark and light compositions only when it helps the story.
+
+Use strong type, measured grids, carefully aligned rules, solid shapes, restrained texture, and generous negative space. Never let grain or glow damage text clarity.
+
+## Typographic hierarchy
+
+- **Hero typography:** Large, commanding words or short phrases. Artful cropping is allowed, but never crop away the information needed to understand the idea.
+- **Explanatory typography:** Readable phrase fragments, labels, relationships, and short definitions.
+- **Micro-detail:** Small annotations, indexes, arrows, and markers only when genuinely useful.
+
+Use contrast in size, weight, position, and color. Not every line should be huge. Do not shrink type indiscriminately to fit. Plan line breaks and measure text widths precisely.
+
+## Composition variety
+
+Choose layouts based on the narrative. Possibilities include:
+
+- An oversized headline that resolves into a precise explanation.
+- An asymmetric editorial grid.
+- A split-screen comparison.
+- A dense typographic field that collapses into one key idea.
+- A word becoming a label inside a mechanism diagram.
+- A moving path, timeline, branching diagram, or process sequence.
+- A close-up letterform that becomes a mask or transition.
+- A word or phrase that changes its arrangement to reveal a relationship.
+
+These are options, not mandatory shots. The content decides the composition.
+
+## Font and typesetting quality
+
+- Favor bold, expressive sans-serif display type for hero moments, with a restrained supporting family where helpful.
+- Use fonts that render Turkish characters correctly. Prefer bundled fonts in the project to avoid missing glyphs or network-dependent rendering.
+- Measure text with actual font metrics. Preserve kerning, baseline, line-height, optical alignment, and consistent word spacing.
+- Keep safe margins for phone screens and social-platform UI overlays.
+- Do not position every letter independently unless the effect explicitly requires it and the final word resolves cleanly.
+- Check every scene at the actual 1080 × 1920 output size, not only in a desktop preview.
+
+---
+
+# 8. KINETIC TYPE EFFECTS — APPLY THE SELECTED SKILLS, NOT JUST THEIR NAMES
+
+The `kinetic-type-vault` is a required implementation resource, not a list of inspiration keywords.
+
+1. Read `skills/kinetic-type-vault/NOTES.md`.
+2. Review the individual effect skills and select at least **three** that fit different narrative moments.
+3. Read the full `SKILL.md` and relevant template files for every selected effect.
+4. Reuse the React/TypeScript template where compatible, or port the effect faithfully into a reusable Remotion component.
+5. Keep each effect's mandatory **FIXED** implementation principles. Change only the documented variables unless a necessary integration adaptation is explained.
+6. Preserve performance rules and license notices. Run the selected effect's check script when present and applicable.
+7. Use effects at meaningful story moments. Do not force an effect into every scene.
+
+The minimum three effects must be visibly distinct in the final film. At least one should involve a meaningful word/letter transformation, and at least one should create a strong transition or reveal. Do not satisfy this requirement with three color variants of the same fade.
+
+Use `animated-diagrams` for any necessary process or relationship visual, and keep the typography and diagram on the same narrative system.
+
+---
+
+# 9. MOTION DESIGN AND CHOREOGRAPHY
+
+Use the `motion-design-principles` skill before coding. Decide the timing, stagger, distance, easing, overshoot budget, and relative rhythm of each important element. Write these decisions into the internal `plan.md` or component notes.
+
+## Motion language
+
+Use a refined mix of:
+
+- Masked line reveals and precise vertical wipes.
+- Whole-word movement with controlled internal letter offsets.
+- Letter-by-letter reveals only when the letter sequence matters.
+- Tracking expansion/compression with accurate final spacing.
+- Scale changes anchored to meaningful visual points.
+- Controlled rotation, skew, perspective, and 2.5D movement.
+- Text blocks passing behind masks or matte shapes.
+- Words pushing, displacing, splitting, or recombining.
+- Diagram paths and labels that animate together.
+- Selective overshoot and follow-through.
+
+The result should be fluid and energetic, but not chaotic. Every primary phrase must settle into a readable state long enough to be recognized. Fast movement is not an excuse for illegibility.
+
+## Transitions
+
+Transitions should be caused by meaningful typographic events:
+
+- A hero word passes the camera and reveals the next composition.
+- A letter becomes the mask for the next scene.
+- A phrase compresses into a rule, and that rule expands into a diagram.
+- A line of type splits into columns and becomes a comparison.
+- A highlighted word moves into a new role in the next scene.
+- A diagram path continues across the scene boundary.
+
+Avoid repeated fades to black, arbitrary wipes, and transitions that reset the visual system without a reason.
+
+## Motion blur and camera
+
+Use motion blur selectively on fast hero movements. Prefer a real render-time or multi-sample solution supported by the chosen stack; do not fake blur by smearing essential text into illegibility. Camera pushes and pans must reveal something new, not merely keep the frame moving.
+
+---
+
+# 10. REMOTION IMPLEMENTATION — DETERMINISTIC FRAME MODEL
+
+Remotion is the single source of truth for scene timing and final rendering.
+
+## Mandatory frame rules
+
+- Every visual property must be a pure function of the current Remotion frame and composition props.
+- Use `useCurrentFrame()` and `useVideoConfig()` for frame timing. Convert seconds to frames using the active `fps`, not hard-coded conversions.
+- Use Remotion `interpolate()`, `spring()`, and `Easing` for choreography.
+- The same frame rendered repeatedly, in any order, must produce the same pixels.
+- Do not use `Date.now()`, unseeded `Math.random()`, frame counters, mutable animation state, `setTimeout`, `setInterval`, CSS transitions, CSS keyframe animations, or wall-clock-driven GSAP timelines.
+- Seed any procedural variation from a stable key. A given object must not randomly change between renders.
+- Do not rely on browser playback timing or `requestAnimationFrame` to determine a rendered frame.
+- Keep all visible text and graphics inside Remotion's rendered composition. Do not place essential HTML overlays outside the captured composition.
+
+## Component architecture
+
+- Create one component per meaningful scene or beat group.
+- Build reusable components for kinetic words, type masks, letter transitions, diagram nodes, labels, lines, arrows, and audio cues.
+- Keep frame-dependent logic in the smallest component that needs it; avoid causing unrelated scene elements to re-render on every frame.
+- Use `<Sequence>` or the appropriate Remotion sequencing primitives for explicit scene boundaries.
+- Use `<Audio>` / official Remotion media components for supplied voiceover, music, and sound effects. Use exact static asset paths and verify they load.
+- Expose meaningful Studio-editable props for text, font choices, colors, scene timing, positions, scaling, media paths, and audio levels where useful.
+- Avoid building a giant generic editor. Deliver an understandable, maintainable video project—not an overengineered animation framework.
+
+## Layout and rendering
+
+- Composition must be exactly 1080 × 1920, 9:16, 60 fps.
+- Use a consistent logical coordinate system and safe margins.
+- Keep vector/text rendering sharp. Avoid enlarging small raster text or using low-resolution masks for final output.
+- Bundle fonts and local assets required for final rendering. Do not rely on a font or file that is available only in the current browser cache.
+- Render at the configured native resolution. Draft renders may use a lower quality setting, but do not change the final composition dimensions.
+
+## Remotion skills to follow
+
+- `remotion-best-practices` routes the task to the relevant official references. Load them; do not stop at the router file.
+- `remotion-markup` governs frame-driven JSX, animation, media, and text.
+- `remotion-create` governs project creation and composition setup.
+- `remotion-render` governs stills, draft renders, and final exports.
+- `remotion-multimedia` governs audio/video metadata and media handling where applicable.
+- `remotion-captions` is not activated because subtitles are disabled.
+- The Hmzbo Remotion skill adds the mandatory draft-render and visual-still review gate. Follow its license notices.
+
+---
+
+# 11. VOICEOVER-LED TIMING — THE VOICE IS THE MASTER CLOCK
+
+Use the `html-explainer-video` skill's core mechanism: **every frame is derived from the timeline, and important visual events land on the words that motivate them**.
+
+- Decode the supplied audio and verify its actual runtime.
+- Create or verify word-level timestamps from the real recording.
+- Build a single timing map that associates meaningful words and phrases with scene events.
+- A scene may begin shortly before a key word and settle as the phrase is spoken. Avoid literal one-word-per-screen caption behavior.
+- Use the voice to time reveals, diagrams, comparisons, impacts, holds, and transitions.
+- A new or revised recording should be able to retime the scene map without rewriting every animation component.
+- Do not stretch, pitch-shift, speed up, or shorten the narration merely to fit a predetermined 60-second timeline.
+- Make sure the first visual hook arrives immediately and the final visual resolves with the end of the narration. Allow only a deliberate short tail for the final visual/audio decay.
+
+Subtitles are disabled: the word clock is for synchronization, not for displaying a transcript.
+
+---
+
+# 12. AUDIO PRODUCTION AND MIXING
+
+Music, narration, and effects must share one coherent audio plan.
+
+## Voiceover
+
+- Use the supplied voice recording unchanged unless technical cleanup is necessary.
+- Avoid clipping, accidental silence, duplicate playback, or hard cuts at the beginning/end.
+- Apply only restrained level correction, fades, and noise cleanup where needed; do not make the voice sound artificial.
+- Do not fabricate word-level timing or spoken lines.
+
+## Music
+
+- Keep music clearly below narration. Use gentle sidechain-style ducking or volume keyframes when speech is present.
+- Make musical changes support the emotional and informational arc.
+- Avoid a generic loop that repeats independently of scene timing.
+- Keep the music within the video's duration and apply deliberate fades.
+
+## Sound effects
+
+- Build a sparse cue sheet tied to the master timeline.
+- Use impacts, clicks, swishes, risers, and transitions selectively.
+- Keep effects short and restrained. A sound should support a visual event, not compete with narration.
+- Prevent clipping and avoid stacking multiple loud transient sounds at the same instant.
+
+## Final audio check
+
+Listen to the rendered MP4, not only the Studio preview. Verify that narration, music, and effects all appear in the actual file. Check peaks/loudness and inspect the first and last seconds. Document third-party audio licenses and attribution in `CREDITS.md`.
+
+---
+
+# 13. RENDERING AND MP4 EXPORT
+
+The required final output is a **real downloadable MP4** at the canonical root-level path `out/final.mp4`. Render first to `video-project/out/final.mp4`, verify that file, and then copy the verified bytes to `out/final.mp4`. A Remotion Studio preview, a folder of PNG frames, or an HTML page is not a substitute.
+
+## Production sequence
+
+1. Complete repository and dependency preflight.
+2. Build the composition and its scenes.
+3. Run type checks and any relevant skill validation scripts.
+4. Open Remotion Studio and verify that the composition loads and plays.
+5. Render a short draft or representative frame range.
+6. Inspect still frames from the beginning, middle, end, every major scene, and every important transition.
+7. Fix visual defects and render the affected draft range again.
+8. Render the full composition to `video-project/out/final.mp4` using the official Remotion render workflow; after verification, copy it to the canonical `out/final.mp4`.
+9. Use FFmpeg only for necessary audio finishing/muxing and final technical validation. Do not re-encode needlessly if the Remotion output already meets the required format.
+10. Verify the actual file with `ffprobe` and a complete decode. Check codec, resolution, frame rate, duration, audio stream, and pixel format.
+
+## Encoding expectations
+
+- Container: MP4.
+- Video codec: H.264 (`libx264` where applicable).
+- Pixel format: `yuv420p` for broad playback compatibility.
+- Resolution: 1080 × 1920.
+- Frame rate: 60 fps.
+- Audio: AAC when supported by the selected render route.
+- Use a high-quality but sensible bitrate/CRF. Avoid unnecessary loss of fine typography and gradients.
+- Do not rename WebM bytes to `.mp4`. Do not claim an MP4 exists unless the file has been created and verified.
+
+If the environment cannot render because a browser, FFmpeg, dependency download, or license permission is unavailable, report the exact blocker and provide the most complete editable source and recovery command possible. Never claim a successful render that did not happen.
+
+---
+
+# 14. VISUAL QUALITY ASSURANCE — INSPECT REAL FRAMES
+
+Use the review mindset from `motion-tools-and-skills/docs/techniques.md` and the verification workflows from all relevant installed skills.
+
+At minimum:
+
+1. Render still frames from the opening, several middle moments, the final frame, and every major transition.
+2. Create a contact sheet for the overall composition, color, hierarchy, and pacing.
+3. Inspect close crops for small type, glyph edges, Turkish characters, and alignment.
+4. Inspect short frame strips around fast transitions for jitter, pops, broken masks, and inconsistent motion.
+5. Check that no word is clipped unintentionally, no line collides with another, and no essential content is hidden by cropping or safe-area overlays.
+6. Check that all major phrases are readable for long enough. Fast animation still needs reading time.
+7. Verify that each scene contributes new information; remove decorative beats that add no meaning.
+8. Verify that the same frame looks identical when rendered after seeking forward and backward.
+9. Verify that audio cues land at the intended moments and that the final MP4 contains all enabled audio.
+10. Verify that the final video is not a slide deck in disguise: layouts, scale, transitions, and typographic roles should vary meaningfully.
+
+Fix obvious problems before final export. Do not stop after checking only the first frame. Do not perform endless redesign loops for minor preferences; stop when the film is coherent, polished, readable, and technically sound.
+
+---
+
+# 15. DELIVERY REQUIREMENTS
+
+Deliver all of the following:
+
+1. **Final MP4:** `out/final.mp4` — actual rendered and verified video, copied from the verified Remotion render in `video-project/out/`.
+2. **Editable Remotion project:** the complete `video-project/` source with package manifest and lockfile.
+3. **Remotion Studio preview:** a working command in `README.md`.
+4. **Research and credits:** `sources.md` and `CREDITS.md`, including factual sources, fonts, music, effects, and license information.
+5. **Repository usage audit:** `.agent-resources/REPO_USAGE.md`, documenting real use of all four mandatory repositories.
+6. **Verification summary:** brief notes in `README.md` or `out/verification.txt` listing actual commands run, render specifications, and any remaining limitations.
+
+The README must explain how to:
+
+- Install dependencies.
+- Open Remotion Studio.
+- Change text, scene timing, colors, and assets.
+- Replace the narration or music.
+- Render a new MP4.
+
+Do not provide a long code walkthrough in the final response. Give the actual file paths and mention only meaningful limitations.
+
+---
+
+# 16. EXECUTION RULES
+
+- Make creative and technical decisions independently within the configuration.
+- Storyboard is disabled: do not pause for approval.
+- Do not ask the user to choose among effects, fonts, colors, or scene structures. Choose the strongest coherent direction yourself.
+- Do not change the topic, narration, aspect ratio, or output settings.
+- Do not invent missing assets, statistics, study findings, or sources.
+- Do not use the repositories superficially. Their skills and techniques must be reflected in the actual scene code, timing method, project workflow, or QA evidence.
+- Do not install unrelated packages or multiple competing animation engines.
+- Keep the project easy to revise, with clear components and reproducible rendering.
+- Be honest about anything that could not be completed or verified.
+
+---
+
+# 17. START NOW
+
+Begin by inspecting the project folder and locating the voiceover. Then clone and inspect all four mandatory repositories, install/load their relevant Claude Code skills, and create `.agent-resources/REPO_USAGE.md`.
+
+After that, research and verify the topic's key claims, map the narration to a word/phrase timeline, and write the internal production plan. Build the complete Remotion composition immediately because storyboard approval is disabled. Apply at least three real kinetic-type effects from `kinetic-type-vault`, use the explainer word-clock and evidence-linked scripting methods, follow the Remotion and project-motion-video workflows, render and inspect draft frames, correct defects, and export the final MP4.
+
+**Do not stop at instructions, a plan, a storyboard, or a preview. Finish the video and deliver the actual verified `out/final.mp4` together with the editable Remotion project.**
