@@ -1,0 +1,17 @@
+VERIFY 2026-11-28T08:35:08.986Z
+file: /home/user/Deneme3/video-project/out/final.mp4
+bytes: 6053170
+video: h264 1080x1920 pix_fmt=yuv420p fps=60/1 frames=3930 duration=65.500000
+audio: aac 48000Hz 2ch duration=65.514000
+format: mov,mp4,m4a,3gp,3g2,mj2 duration=65.514000 bitrate=739160
+PASS container mp4
+PASS h264
+PASS 1080x1920
+PASS yuv420p
+PASS 60fps
+PASS audio aac
+PASS duration ~65.5s
+full decode (ffmpeg -v error -f null -)…
+PASS full decode — no errors
+loudness (loudnorm measurement, input_* describes the file)…
+input_i=-14.14 LUFS  input_tp=-1.47 dBTP  input_lra=2.10  input_thresh=-24.35
