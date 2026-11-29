@@ -4,8 +4,9 @@
  * -14 LUFS integrated, -1 dBTP true peak. Video stream is copied untouched.
  *
  *   node scripts/master.mjs            # masters out/final.mp4 in place
+ *   OUT=laughter node scripts/master.mjs   # masters out/laughter.mp4
  *
- * Keeps the untouched Remotion mix as out/final-raw.mp4.
+ * Keeps the untouched Remotion mix as out/<OUT>-raw.mp4.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -16,11 +17,12 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const ffmpeg = require("@ffmpeg-installer/ffmpeg").path;
-const target = path.join(root, "out", "final.mp4");
-const raw = path.join(root, "out", "final-raw.mp4");
+const OUT = process.env.OUT ?? "final";
+const target = path.join(root, "out", `${OUT}.mp4`);
+const raw = path.join(root, "out", `${OUT}-raw.mp4`);
 
 if (!fs.existsSync(target)) {
-  console.error("out/final.mp4 not found — run `npm run render` first.");
+  console.error(`out/${OUT}.mp4 not found — run the render first.`);
   process.exit(1);
 }
 // Preserve the raw Remotion mix once.

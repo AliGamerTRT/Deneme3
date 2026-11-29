@@ -7,8 +7,11 @@ node_modules/
 .agent-resources/whisper.cpp/
 .agent-resources/whisper-models/
 .agent-resources/asr/
+.agent-resources/asr2/
 .agent-resources/voiceover16k.wav
+.agent-resources/voiceover2_16k.wav
 video-project/out/drafts/
 video-project/out/final-raw.mp4
+video-project/out/laughter-raw.mp4
 *.log
 __pycache__/

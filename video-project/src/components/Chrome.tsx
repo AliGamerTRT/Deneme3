@@ -4,7 +4,7 @@ import { fonts } from "../styles/tokens";
 import { trUpper } from "./Type";
 
 /** Persistent editorial chrome: topic identity + a hairline progress rule. */
-export const Chrome: React.FC<{ p: { gray: string; coral: string } }> = ({ p }) => {
+export const Chrome: React.FC<{ p: { gray: string; coral: string }; label?: string }> = ({ p, label }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const k = Math.min(1, frame / Math.max(1, durationInFrames - 1));
@@ -24,7 +24,7 @@ export const Chrome: React.FC<{ p: { gray: string; coral: string } }> = ({ p }) 
           textTransform: "none",
         }}
       >
-        {trUpper("Olumsuzluk Yanlılığı")}
+        {label ?? trUpper("Olumsuzluk Yanlılığı")}
       </div>
       <div
         style={{
