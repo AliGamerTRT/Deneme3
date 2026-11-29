@@ -2,12 +2,12 @@
   "composition": "LaughterHealth",
   "props": {
     "palette": {
-      "ink": "#241A38",
-      "paper": "#FFF6E9",
-      "coral": "#FF6B6B",
-      "cobalt": "#12B5A5",
-      "acid": "#FFC93C",
-      "gray": "#8A8FA3"
+      "ink": "#04214E",
+      "paper": "#EAF6FD",
+      "coral": "#0A74D3",
+      "cobalt": "#052B91",
+      "acid": "#40BCF8",
+      "gray": "#5B6E92"
     },
     "audio": {
       "voice": "audio/voiceover2.mp3",
@@ -24,6 +24,6 @@
   "height": 1920,
   "fps": 60,
   "durationInFrames": 2970,
-  "renderedAt": "2026-11-29T16:17:03.721Z",
+  "renderedAt": "2026-11-29T19:40:06.183Z",
   "renderSeconds": 195
 }

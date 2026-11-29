@@ -9,9 +9,13 @@ word-clock (`src/timing/words2.json` → `clock2.ts`, 133 words, last end 47.88 
 - **Composition id:** `LaughterHealth` (film 1 `NegativityBias` is untouched).
 - **Format:** 1080×1920, 60 fps, 2970 frames = **49.50 s** (47.88 s voice + 1.62 s tail).
 - **Tone:** bright, playful, comedic — matches the narration's "dude / bro / Tragic."
-- **Palette:** ink `#241A38`, paper `#FFF6E9`, coral `#FF6B6B`, teal `#12B5A5`,
-  yellow `#FFC93C`, gray `#8A8FA3`. English casing via `Type2.tsx` (en-US, so
-  English `i` is never dotted to `İ`).
+- **Brand:** "Actually Dude" blue identity (v2). Palette: ink `#04214E` (Prussian),
+  paper `#EAF6FD` (Pale Sky surface), coral `#0A74D3` (Sapphire signature accent),
+  cobalt `#052B91` (True Cobalt), acid `#40BCF8` (Deep Sky), gray `#5B6E92`
+  (derived slate). Chrome label reads "ACTUALLY DUDE"; the end card shows the
+  brand mascot (`public/brand/mascot.png`, bg matches paper exactly).
+  English casing via `Type2.tsx` (en-US, so English `i` is never dotted to `İ`).
+  The original cream/coral v1 is preserved in git history and `out/brand-v1-cream/`.
 - **No subtitles.** Type is editorial kinetic typography, not a transcript.
 
 ## Beat map (boundaries = spoken words, T2)

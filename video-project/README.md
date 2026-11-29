@@ -103,8 +103,10 @@ public/fonts, public/audio      # bundled assets
 
 English, comedic, voice-led kinetic typography from the supplied narration
 **ElevenLabs2.mp3** (48.04 s). **1080×1920 @ 60 fps**, 2970 frames = **49.50 s**
-(47.88 s voice + 1.62 s tail). Bright playful palette; English casing via
-`Type2.tsx`. Delivered at the repository root: **`out/final2.mp4`**.
+(47.88 s voice + 1.62 s tail). **"Actually Dude" blue brand palette** (Prussian /
+Sapphire / Cobalt / Deep Sky on Pale Sky), "ACTUALLY DUDE" chrome label, mascot
+end card; English casing via `Type2.tsx`. Delivered at the repository root:
+**`out/final2.mp4`**.
 
 - Word clock: `src/timing/words2.json` → `clock2.ts` (133 words).
 - Props/palette: `src/schema2.ts`. Beats: `src/Film2.tsx` + `src/scenes2/L01…L14.tsx`.
