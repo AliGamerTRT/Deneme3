@@ -14,6 +14,8 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const ffmpeg = require("@ffmpeg-installer/ffmpeg").path;
 const ffprobe = require("@ffprobe-installer/ffprobe").path;
 const target = process.argv[2] ?? path.join(root, "out", "final.mp4");
+const expectedDur = Number(process.env.DUR ?? 65.5);
+const vout = process.env.VOUT ?? "verification.txt";
 const lines = [];
 const log = (s) => {
   console.log(s);
@@ -24,7 +26,7 @@ log(`VERIFY ${new Date().toISOString()}`);
 log(`file: ${target}`);
 if (!fs.existsSync(target)) {
   log("MISSING — render has not produced this file yet.");
-  fs.writeFileSync(path.join(root, "out", "verification.txt"), lines.join("\n"));
+  fs.writeFileSync(path.join(root, "out", vout), lines.join("\n"));
   process.exit(1);
 }
 log(`bytes: ${fs.statSync(target).size}`);
@@ -44,7 +46,7 @@ const checks = {
   "yuv420p": v.pix_fmt === "yuv420p",
   "60fps": v.r_frame_rate === "60/1",
   "audio aac": a?.codec_name === "aac",
-  "duration ~65.5s": Math.abs(Number(info.format.duration) - 65.5) < 0.2,
+  [`duration ~${expectedDur}s`]: Math.abs(Number(info.format.duration) - expectedDur) < 0.2,
 };
 for (const [k, ok] of Object.entries(checks)) log(`${ok ? "PASS" : "FAIL"} ${k}`);
 
@@ -62,5 +64,5 @@ if (m) {
   log("loudness measurement unavailable");
 }
 
-fs.writeFileSync(path.join(root, "out", "verification.txt"), lines.join("\n") + "\n");
-log("wrote out/verification.txt");
+fs.writeFileSync(path.join(root, "out", vout), lines.join("\n") + "\n");
+log(`wrote out/${vout}`);

@@ -1,0 +1,17 @@
+VERIFY 2026-11-29T16:17:36.267Z
+file: out/laughter.mp4
+bytes: 4497620
+video: h264 1080x1920 pix_fmt=yuv420p fps=60/1 frames=2970 duration=49.500000
+audio: aac 48000Hz 2ch duration=49.514000
+format: mov,mp4,m4a,3gp,3g2,mj2 duration=49.514000 bitrate=726682
+PASS container mp4
+PASS h264
+PASS 1080x1920
+PASS yuv420p
+PASS 60fps
+PASS audio aac
+PASS duration ~49.5s
+full decode (ffmpeg -v error -f null -)…
+PASS full decode — no errors
+loudness (loudnorm measurement, input_* describes the file)…
+input_i=-14.25 LUFS  input_tp=-1.41 dBTP  input_lra=5.20  input_thresh=-24.66
