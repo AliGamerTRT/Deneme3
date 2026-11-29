@@ -1,9 +1,9 @@
-VERIFY 2026-11-29T20:46:02.206Z
+VERIFY 2026-11-29T21:35:59.266Z
 file: out/stylekinetic.mp4
-bytes: 3077801
+bytes: 10605263
 video: h264 1080x1920 pix_fmt=yuv420p fps=60/1 frames=3114 duration=51.900000
 audio: aac 48000Hz 2ch duration=51.904000
-format: mov,mp4,m4a,3gp,3g2,mj2 duration=51.904000 bitrate=474383
+format: mov,mp4,m4a,3gp,3g2,mj2 duration=51.904000 bitrate=1634596
 PASS container mp4
 PASS h264
 PASS 1080x1920

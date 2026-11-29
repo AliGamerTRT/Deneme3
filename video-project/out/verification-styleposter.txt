@@ -1,9 +1,9 @@
-VERIFY 2026-11-29T20:42:24.877Z
+VERIFY 2026-11-29T21:30:39.851Z
 file: out/styleposter.mp4
-bytes: 9612659
+bytes: 14906781
 video: h264 1080x1920 pix_fmt=yuv420p fps=60/1 frames=3114 duration=51.900000
 audio: aac 48000Hz 2ch duration=51.904000
-format: mov,mp4,m4a,3gp,3g2,mj2 duration=51.904000 bitrate=1481605
+format: mov,mp4,m4a,3gp,3g2,mj2 duration=51.904000 bitrate=2297592
 PASS container mp4
 PASS h264
 PASS 1080x1920

@@ -13,6 +13,15 @@ Hepsi ortak kanal kimliği: **60 FPS · 1080×1920 dikey (Shorts) · mavi marka 
 | 3 | `03-kesik-kagit.mp4` | **Kesik Kâğıt** | Katmanlı kâğıt parçaları (sayfa/etiket/kart/bant), gölgeli derinlik, kademeli kaymalar, 12 pozlu adım adım kırpıntılar. |
 | 4 | `04-karisik-uc-stil.mp4` | **Karışık (üçü birden)** | Bölüm bölüm stil değişir: Poster → Kinetik → Kesik Kâğıt → Kinetik → Kesik Kâğıt → Poster. Üç dil tek videoda, ortak palet ve ritimle birleşik. |
 
+## Animasyon (sürekli, kare-kare)
+Videolar slayt değil — her sahne baştan sona oynar:
+- **Motifler canlı:** mikrodalga tablası döner + sayaç işler + iki nokta yanıp söner; kupa/çorba buharı tüter; noodle'lar kıpırdar, Kevin nabız atar; telefon akışı kayar + aktif kutu değişir; tablo imleci hücre hücre gezer; kaşınma oku gidip gelir; study'de 7 kutu sırayla yanar.
+- **Kâğıt Poster:** motif süzülür, başlık kademeli yükselir, vurgu nefes alır.
+- **Kinetik Tipografi:** kelimeler yaylanarak (overshoot) gelir, vurgu kelimesi sürekli nabız + parıltı, kinetik çubuk kayar, koyu sahnelerde nefes alan parıltı.
+- **Kesik Kâğıt:** parçalar yaylanarak oturur, sonra tüm kompozisyon ~10 poz/sn stop-motion titrer; kırpıntılar döner/süzülür.
+- **Geçişler:** her sahne yumuşak çıkış (scale/slide + fade) ile biter.
+- **Kapanış:** maskot süzülür, nefes alır, hafif eğilir.
+
 ## Teknik
 - Süre: **51.90 s** (50.28 s anlatım + 1.62 s kapanış payı), 3114 kare @ 60 fps.
 - Ses: orijinal seslendirme (değişmedi) + prosedürel müzik yatağı + seyrek SFX.

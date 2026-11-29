@@ -4,6 +4,7 @@ import { fonts, ease } from "../styles/tokens";
 import type { Beat3, StyleKind } from "../beats3";
 import type { Film3Props } from "../schema3";
 import { PaperPiece, GrainOverlay } from "./paper";
+import { bob, wave, pulse01 } from "./anim3";
 
 /**
  * Branded end card — the mascot appears in EVERY film (brand constant). The
@@ -13,6 +14,7 @@ import { PaperPiece, GrainOverlay } from "./paper";
 export const EndCard3: React.FC<{ beat: Beat3; p: Film3Props["palette"]; style: StyleKind }> = ({ beat, p, style }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const t = frame / fps;
   const ein = Easing.bezier(...ease.soft);
   const a = interpolate(frame, [0, 0.5 * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ein });
   const pop = interpolate(frame, [0, 0.6 * fps], [0.86, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(...ease.in) });
@@ -39,7 +41,7 @@ export const EndCard3: React.FC<{ beat: Beat3; p: Film3Props["palette"]; style: 
       <div style={{ position: "absolute", left: 80, top: 168, fontFamily: fonts.sans, fontSize: 33, fontWeight: 600, letterSpacing: 5, color: p.gray, opacity: a }}>{beat.kicker}</div>
 
       {/* mascot — seamless on Pale Sky paper */}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 380, display: "flex", justifyContent: "center", opacity: a, transform: `scale(${pop})` }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 380, display: "flex", justifyContent: "center", opacity: a, transform: `scale(${pop * (1 + pulse01(t, 0.7) * 0.02)}) translateY(${bob(t, 0.6, 8)}px) rotate(${wave(t, 0.45) * 2}deg)` }}>
         <Img src={staticFile("brand/mascot.png")} style={{ width: 420, height: 420 }} />
       </div>
 
