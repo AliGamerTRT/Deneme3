@@ -55,7 +55,7 @@ export const Film2: React.FC<FilmProps> = (props) => {
           </Sequence>
         );
       })}
-      <Chrome p={props.palette} label="LAUGHTER & HEALTH" />
+      <Chrome p={props.palette} label="ACTUALLY DUDE" />
       <AudioPlan2 props={props} />
     </AbsoluteFill>
   );

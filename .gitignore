@@ -8,10 +8,23 @@ node_modules/
 .agent-resources/whisper-models/
 .agent-resources/asr/
 .agent-resources/asr2/
+.agent-resources/asr3/
 .agent-resources/voiceover16k.wav
 .agent-resources/voiceover2_16k.wav
+.agent-resources/voiceover3_16k.wav
 video-project/out/drafts/
 video-project/out/final-raw.mp4
 video-project/out/laughter-raw.mp4
+video-project/out/style*-raw.mp4
+video-project/out/review3*/
 *.log
 __pycache__/
+# Drive download staging + scratch refs (not source)
+google_drive/
+.agent-resources/palette-ref.png
+.agent-resources/yt-banner-issue.png
+# Large cream-era backups (pre-blue rebrand); blue assets are canonical
+out/brand-v1-cream/
+# Delivery ZIPs live on Google Drive, not in Git (MP4s are the canonical artifacts)
+out/actually-dude-style-tests.zip
+out/actually-dude-brand.zip

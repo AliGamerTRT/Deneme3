@@ -86,6 +86,7 @@ if (mode === "stills") {
   const output = path.join(root, "out", `${OUT}.mp4`);
   fs.mkdirSync(path.dirname(output), { recursive: true });
   const t0 = Date.now();
+  let lastPct = -1;
   await renderMedia({
     ...common,
     codec: "h264",
@@ -97,9 +98,9 @@ if (mode === "stills") {
     encodingBufferSize: "24M",
     pixelFormat: "yuv420p",
     concurrency: 2,
-    onProgress: ({ progress, renderedFrames }) => {
-      const pct = Math.round(progress * 100);
-      if (pct % 5 === 0) process.stdout.write(`\rfinal ${pct}% (${renderedFrames} frames)`);
+    onProgress: ({ progress }) => {
+      const pct = Math.floor(progress * 10) * 10;
+      if (pct !== lastPct) { lastPct = pct; console.log(`final ${pct}%`); }
     },
   });
   fs.writeFileSync(

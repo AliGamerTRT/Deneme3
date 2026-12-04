@@ -1,7 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Hero, Label, MaskedLine, Micro } from "../components/Type2";
-import { LaughFace } from "./motifs";
 import { ease } from "../styles/tokens";
 import { T2 } from "../timing/clock2";
 import { useTime } from "../utils/useTime";
@@ -43,7 +42,7 @@ export const L14Outro: React.FC<SceneProps> = ({ p }) => {
       </div>
       {/* End card holds the tail. */}
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: 30, opacity: card, scale: `${0.9 + 0.1 * card}` }}>
-        <LaughFace size={180} color={p.acid} stroke={10} />
+        <Img src={staticFile("brand/mascot.png")} style={{ width: 380, height: 380 }} />
         <Hero size={110} color={p.ink} align="center">We need</Hero>
         <Hero size={110} color={p.coral} align="center">to talk.</Hero>
         <Micro style={{ color: p.cobalt }}>NOW GO LAUGH A LITTLE.</Micro>

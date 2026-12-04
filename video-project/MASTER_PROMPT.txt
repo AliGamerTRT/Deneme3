@@ -8,6 +8,32 @@ The finished film must feel art-directed by a professional motion-design studio.
 
 ---
 
+# 0. STANDING STYLE RULES — EVERY VIDEO (user instruction, permanent)
+
+- **Visual style system:** every film uses ALL THREE styles from https://smokich.gosem.dev/stil/
+  together — **Kesik Kâğıt** (editorial paper cut-out) + **Kinetik Tipografi** (cinematic kinetic
+  typography) + **Kâğıt Poster** (flat printed poster). Styles are not alternatives: each narrative
+  section uses the style that fits it, and all three must appear in every video. The combination
+  contract (section mapping, unity rules, material-aware style transitions) is in
+  `video-project/styles/README.md`; the full analyzed style contracts are `kesik-kagit.md`,
+  `kinetik-tipografi.md`, `kagit-poster.md`. Read the README + all three files before designing
+  scenes, and record the per-section style map and transition devices in `plan.md`.
+- **Invariants that NEVER change (user explicit): 60 fps and YouTube Shorts format (vertical 1080×1920, 9:16).**
+  The source site's 30 fps default and horizontal option are overridden.
+- The site's shared quality standard applies to all three styles: explanation not demo reel; connected
+  storytelling (scenes grow out of each other, never a slideshow); one idea per moment with phone-readable
+  type held still long enough to read; easing on everything; render many PNG frames and inspect before final.
+- Brand chrome stays: "ACTUALLY DUDE" label on every frame, mascot on the end card.
+  **Palette policy (user decision): ALL three styles use the Actually Dude blue brand palette**
+  (Prussian #04214E ink, Pale Sky #EAF6FD paper, Sapphire #0A74D3 signature, True Cobalt #052B91,
+  Deep Sky #40BCF8 highlight, Fresh Sky #4EA3D9 mid, Slate #5B6E92 muted). Each style's material
+  and motion language is preserved; the site palettes are role references only — the blue role
+  mappings are in each style file's "MARKA PALETİ" section and `styles/README.md`.
+- Section 7 below describes the Kinetik Tipografi sections; Kesik Kâğıt and Kâğıt Poster sections
+  follow their own style files. All pipeline/timing/QA rules stay in force across every style section.
+
+---
+
 # 1. PROJECT CONFIGURATION — THE ONLY PLACE FOR PROJECT INPUTS
 
 **Topic:** Neden kötü şeyleri daha çok düşünürüz?
@@ -19,7 +45,7 @@ The finished film must feel art-directed by a professional motion-design studio.
 - Aspect ratio: Vertical, 9:16
 - Native resolution: 1080 × 1920
 - Frame rate: 60 fps
-- Visual style: Cinematic kinetic typography / editorial information design
+- Visual style: ALL THREE combined per video — Kesik Kâğıt + Kinetik Tipografi + Kâğıt Poster (see section 0 and styles/README.md)
 - Sound effects: Enabled
 - Background music: Enabled
 - Final video: `out/final.mp4`
@@ -239,6 +265,11 @@ Do not build:
 ---
 
 # 7. VISUAL DIRECTION — CINEMATIC KINETIC TYPOGRAPHY
+
+> Applies to the film's **Kinetik Tipografi** sections. The **Kesik Kâğıt** and **Kâğıt Poster**
+> sections follow their own files in `video-project/styles/` (palette roles, material, motion
+> signature, transitions); the combination contract is in `styles/README.md`. Sections 8–14 stay
+> in force across all style sections where compatible.
 
 Create an original visual language inspired by high-end film titles, editorial motion identity, and modern information design. Do not copy an existing creator's finished video, exact sequence, or complete template.
 

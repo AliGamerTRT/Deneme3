@@ -2,21 +2,22 @@ import { filmSchema, type FilmProps } from "./schema";
 
 /**
  * Studio-editable props for the SECOND film (laughter & health).
- * Reuses the same Zod schema; a bright, playful palette replaces the dark
- * cinematic one. Semantics here: ink = dark text/emphasis, paper = warm light
- * ground, coral = fun/"bad jokes", cobalt(teal) = health/calm, acid(yellow) =
- * joy/laughter, gray = muted labels.
+ * Reuses the same Zod schema. BLUE BRAND PALETTE ("Actually Dude", see
+ * out/brand-palette.md): ink = Prussian #04214E (primary dark), paper = Pale Sky
+ * #EAF6FD (derived light surface), coral = Sapphire #0A74D3 (signature accent),
+ * cobalt = True Cobalt #052B91 (health/calm), acid = Deep Sky #40BCF8 (joy/
+ * laughter), gray = slate-blue #5B6E92 (derived muted labels).
  */
 export const laughterSchema = filmSchema;
 
 export const defaultLaughterProps: FilmProps = {
   palette: {
-    ink: "#241A38",
-    paper: "#FFF6E9",
-    coral: "#FF6B6B",
-    cobalt: "#12B5A5",
-    acid: "#FFC93C",
-    gray: "#8A8FA3",
+    ink: "#04214E",
+    paper: "#EAF6FD",
+    coral: "#0A74D3",
+    cobalt: "#052B91",
+    acid: "#40BCF8",
+    gray: "#5B6E92",
   },
   audio: {
     voice: "audio/voiceover2.mp3",

@@ -1,0 +1,30 @@
+{
+  "composition": "StylePoster",
+  "props": {
+    "palette": {
+      "ink": "#04214E",
+      "paper": "#EAF6FD",
+      "coral": "#0A74D3",
+      "cobalt": "#052B91",
+      "acid": "#40BCF8",
+      "gray": "#5B6E92"
+    },
+    "audio": {
+      "voice": "audio/voiceover3.mp3",
+      "music": "audio/music3.wav"
+    },
+    "levels": {
+      "voice": 1,
+      "music": 0.5,
+      "sfx": 0.7
+    },
+    "tailSeconds": 1.62,
+    "mode": "poster"
+  },
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "durationInFrames": 3114,
+  "renderedAt": "2026-11-29T21:30:33.123Z",
+  "renderSeconds": 480
+}
